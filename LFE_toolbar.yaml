@@ -188,6 +188,10 @@ RTDSL0:
         type: shell
         commands:
           - /reg/g/pcds/epics-dev/screens/pydm/scripts/RTDSL0_diode_motion.cmd
+    Newport:
+        type: shell
+        commands:
+          - /reg/g/pcds/epics-dev/ctsoi/ioc/lfe/ioc-lfe-NewportXPS8/build/iocBoot/ioc-lfe-xps1/edm-ioc-lfe-xps1.cmd
     
 LFE-OPTICS:
  config:
