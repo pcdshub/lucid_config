@@ -348,6 +348,10 @@ chemRIXS-Laser:
       type: shell
       commands:
         - /cds/group/pcds/pyps/apps/hutch-python/rix/rixpython /cds/group/pcds/epics-dev/screens/pydm/rix/lxt-txt/launch_gui_dev.py
+    Alvium-tt:
+     type: shell
+     commands:
+       - /cds/group/pcds/epics-dev/screens/pydm/rix_screens/scripts/alvium_timetool_crixs.sh
 
 
 chemRIXS-SDS:
@@ -597,6 +601,21 @@ qRIXS-Laser:
      type: shell
      commands:
        - /reg/g/pcds/epics-dev/screens/pydm/rix/motion-screens/3rix/3rix_motion.cmd
+
+3RIXS-Laser:
+  config:
+    cols: 4
+  buttons:
+    LXT_TTC Tweak:
+      type: shell
+      commands:
+        - /cds/group/pcds/pyps/apps/hutch-python/rix/rixpython /cds/group/pcds/epics-dev/screens/pydm/rix/lxt-txt/launch_gui_dev.py
+    Alvium-tt:
+     type: shell
+     commands:
+       - /cds/group/pcds/epics-dev/screens/pydm/rix_screens/scripts/alvium_timetool_3rixs.sh
+
+
 
 Webcams:
   config:
