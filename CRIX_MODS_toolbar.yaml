@@ -22,7 +22,23 @@ General:
 #      commands:
 #        - /cds/home/t/tjohnson/trunk/las/evr/build/iocBoot/ioc-las-lm1k4-evr-01/edm-ioc-las-lm1k4-evr-01.cmd
 #
-
+nf-ff-alignment:
+  config:
+    cols: 2
+  buttons:
+    INJ DP1 (LS3):
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_inj_dp1.toml
+    ATM DP1:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_atm_dp1.toml
+    ATM DP2:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_atm_dp2.toml
+   
 Tools:
   config:
     cols: 2
@@ -35,16 +51,6 @@ Tools:
       type: shell
       commands:
         - /cds/home/t/tjohnson/trunk/las-dispersion-scan/run-crix.sh
-    nf-ff-alignment:
-      type: shell
-      titles:
-        - INJ DP1 (LS3)
-        - ATM DP1
-        - ATM DP2
-      commands:
-        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_inj_dp1.toml
-        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_atm_dp1.toml
-        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_atm_dp2.toml
 TPRs:
   config:
     cols: 2
