@@ -29,6 +29,39 @@ General:
       commands:
         - gw
 
+Timing Lockers:
+  config:
+    cols: 2
+  buttons:
+   NEH FS11:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.4/vitaraScreens/edm-ioc-las-lhn-vitara-tt-01.cmd
+   NEH Bay 2 HLA: 
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/common/locker_manager/R0.16.1/children/build/iocBoot/ioc-lhn-llman-02/edm-ioc-lhn-llman-02.cmd
+   NEH Bay 3 HLA: 
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/common/locker_manager/R0.16.1/children/build/iocBoot/ioc-lhn-llman-01/edm-ioc-lhn-llman-01.cmd
+   XCS FS4:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-xcs-vitara-tt.cmd
+   MFX FS4.5:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-mfx-vitara-tt.cmd
+   CXI FS5:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-cxi-vitara-tt.cmd
+   MEC FS6:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-mec-vitara-tt.cmd
+
 FTL: 
   config:
     cols: 2
@@ -64,46 +97,26 @@ FTL:
       type: shell
       commands:
         - /cds/home/t/tjohnson/bin/link_align_gui.sh
-   "Frequency Counter #1":
+   Frequency Counter:
       type: shell
       commands:
         - /cds/group/pcds/epics/ioc/las/agilent5322/R2.0.5/build/iocBoot/ioc-las-ftl-ctr-01/edm-ioc-las-ftl-ctr-01.cmd
-   "Frequency Counter #2":
-      type: shell
-      commands:
-        - /reg/g/pcds/epics-dev/ljansen7/ioc/las_2/ioc-las-agilent5322/build/iocBoot/ioc-las-ftl-ctr-02/edm-ioc-las-ftl-ctr-02.cmd
-   "SLICE Piezo Driver #1":
+   SLICE Piezo Driver:
       type: shell
       commands:
         - /reg/g/pcds/epics/ioc/las/slice-dhv/R1.0.1/build/iocBoot/ioc-las-ftl-slice-01/edm-ioc-las-ftl-slice-01.cmd
-   "SLICE Piezo Driver #2":
-      type: shell
-      commands:
-        - /reg/g/pcds/epics-dev/ljansen7/ioc/las_2/ioc-las-slice-dhv/build/iocBoot/ioc-las-ftl-slice-02/edm-ioc-las-ftl-slice-02.cmd
-   "ATCA Laser Locker #1": 
+   ATCA Laser Locker: 
       type: shell
       commands:
         - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-asc-ls01_gui.sh
-   "ATCA Laser Locker #2":
-      type: shell
-      commands:
-        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lln-ls01_gui.sh
-   "ATCA DAQMUX #1": 
+   ATCA DAQMUX: 
       type: shell
       commands:
         - /cds/group/pcds/epics-dev/tjohnson/screens/ftl_atca_daqmux.cmd
-   "ATCA DAQMUX #2": 
-      type: shell
-      commands:
-        - /cds/group/pcds/epics-dev/tjohnson/screens/lln_atca_daqmux.cmd
-   "Locker Manager HLA #1": 
+   Locker Manager HLA: 
       type: shell
       commands:
         - /cds/group/pcds/epics/ioc/common/locker_manager/R0.9.1/children/build/iocBoot/ioc-ftl-llman-01/edm-ioc-ftl-llman-01.cmd
-   "Locker Manager HLA #2":
-      type: shell
-      commands:
-        - /cds/group/pcds/epics-dev/ipotanin/ioc/common/ioc-common-locker_manager/children/build/iocBoot/ioc-ftl-llman-02/edm-ioc-ftl-llman-02.cmd
    FTL DAC:
       type: shell
       commands:
@@ -141,7 +154,19 @@ LHN Bay 2:
   config:
     cols: 2
   buttons:
-   SLICE Piezo Driver:
+   Bay 2 Locker HLA: 
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/common/locker_manager/R0.16.1/children/build/iocBoot/ioc-lhn-llman-02/edm-ioc-lhn-llman-02.cmd
+   Bay 2 ATCA Laser Locker: 
+      type: shell
+      commands:
+        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls02_pydm-gui.sh
+   Bay 2 ATCA Laser Locker (Legacy): 
+      type: shell
+      commands:
+        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls02_gui.sh
+   Bay 2 SLICE Piezo Driver:
       type: shell
       commands:
         - /cds/group/pcds/epics/ioc/las/slice-dhv/R1.0.2/build/iocBoot/ioc-las-lhn-slice-02/edm-ioc-las-lhn-slice-02.cmd
@@ -153,26 +178,14 @@ LHN Bay 2:
       type: shell
       commands:
         - /cds/group/pcds/epics-dev/cpino/screens/ioc-las-lhn-ctr-02.cmd
-   Bay 2 Locker HLA: 
-      type: shell
-      commands:
-        - /cds/group/pcds/epics/ioc/common/locker_manager/R0.16.1/children/build/iocBoot/ioc-lhn-llman-02/edm-ioc-lhn-llman-02.cmd
-   Bay 2 ATCA Laser Locker: 
-      type: shell
-      commands:
-        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls02_gui.sh
-   Bay 2 ATCA PyDM Laser Locker: 
-      type: shell
-      commands:
-        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls02_pydm-gui.sh
-   FS12 TIC:
+   Bay 2 TIC:
       type: shell
       commands:
         - /cds/group/pcds/epics/ioc/las/sr620/R1.1.5/build/iocBoot/ioc-las-lhn-sr620-02/edm-ioc-las-lhn-sr620-02.cmd
-   Amphos to Carbide Delay Counter:
-      type: shell
-      commands:
-        - /cds/home/t/tjohnson/trunk/las/agilent5322/agilent5322-git/build/iocBoot/ioc-las-lhn-ctr-05/edm-ioc-las-lhn-ctr-05.cmd
+#   Amphos to Carbide Delay Counter:
+#      type: shell
+#      commands:
+#        - /cds/home/t/tjohnson/trunk/las/agilent5322/agilent5322-git/build/iocBoot/ioc-las-lhn-ctr-05/edm-ioc-las-lhn-ctr-05.cmd
    Bay 2 TPR Rep Rate Config:
       type: shell
       commands:
@@ -190,7 +203,19 @@ LHN Bay 3:
   config:
     cols: 2
   buttons:
-   SLICE Piezo Driver:
+   Bay 3 Locker HLA: 
+      type: shell
+      commands:
+        - /cds/group/pcds/epics/ioc/common/locker_manager/R0.16.1/children/build/iocBoot/ioc-lhn-llman-01/edm-ioc-lhn-llman-01.cmd
+   Bay 3 ATCA Laser Locker: 
+      type: shell
+      commands:
+        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls01_pydm-gui.sh
+   Bay 3 ATCA Laser Locker (Legacy): 
+      type: shell
+      commands:
+        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls01_gui.sh
+   Bay 3 SLICE Piezo Driver:
       type: shell
       commands:
         - /cds/group/pcds/epics/ioc/las/slice-dhv/R1.0.2/build/iocBoot/ioc-las-lhn-slice-01/edm-ioc-las-lhn-slice-01.cmd
@@ -202,26 +227,14 @@ LHN Bay 3:
       type: shell
       commands:
         - /reg/g/pcds/epics/ioc/las/agilent5322/R2.0.5/build/iocBoot/ioc-las-lhn-ctr-03/edm-ioc-las-lhn-ctr-03.cmd
-   Bay 3 Locker HLA: 
-      type: shell
-      commands:
-        - /cds/group/pcds/epics/ioc/common/locker_manager/R0.16.1/children/build/iocBoot/ioc-lhn-llman-01/edm-ioc-lhn-llman-01.cmd
-   Bay 3 ATCA Laser Locker: 
-      type: shell
-      commands:
-        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls01_gui.sh
-   Bay 3 ATCA PyDM Laser Locker: 
-      type: shell
-      commands:
-        - /cds/home/t/tjohnson/trunk/modules/laserLocker/edm/sioc-las-lhn-ls01_pydm-gui.sh
-   FS13 TIC:
+   Bay 3 TIC:
       type: shell
       commands:
         - /reg/g/pcds/epics-dev/cpino/screens/sr620/edm-ioc.cmd
-   Amphos to Carbide Delay Counter:
-      type: shell
-      commands:
-        - /reg/g/pcds/epics-dev/cpino/screens/edm-ioc-las-opcpa-ctr-01.cmd
+#   Amphos to Carbide Delay Counter:
+#      type: shell
+#      commands:
+#        - /reg/g/pcds/epics-dev/cpino/screens/edm-ioc-las-opcpa-ctr-01.cmd
    Bay 3 TPR Rep Rate Config:
       type: shell
       commands:
@@ -247,30 +260,38 @@ LHN Bay 3:
 #      commands:
 #        - /cds/home/t/tjohnson/bin/amphos.cmd
 
-LCLS-1 Timing Lockers:
+LHN Bay 4: 
   config:
     cols: 2
   buttons:
-   NEH FS11:
+   Bay 4 Locker Manager HLA:
       type: shell
       commands:
-        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.4/vitaraScreens/edm-ioc-las-lhn-vitara-tt-01.cmd
-   XCS FS4:
+        - /cds/group/pcds/epics-dev/ipotanin/ioc/common/ioc-common-locker_manager/children/build/iocBoot/ioc-ftl-llman-02/edm-ioc-ftl-llman-02.cmd
+   Bay 4 ATCA Laser Locker:
       type: shell
       commands:
-        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-xcs-vitara-tt.cmd
-   MFX FS4.5:
+        - /cds/group/pcds/epics-dev/ipotanin/ioc/las/laserLocker/edm/sioc-las-lhn-ls04_pydm-gui.sh
+   Bay 4 ATCA Laser Locker (Legacy):
       type: shell
       commands:
-        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-mfx-vitara-tt.cmd
-   CXI FS5:
+        - /cds/group/pcds/epics-dev/ipotanin/ioc/las/laserLocker/edm/sioc-las-lhn-ls04_gui.sh
+   Bay 4 SLICE Piezo Driver:
       type: shell
       commands:
-        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-cxi-vitara-tt.cmd
-   MEC FS6:
+        - /reg/g/pcds/epics-dev/ljansen7/ioc/las_2/ioc-las-slice-dhv/build/iocBoot/ioc-las-ftl-slice-02/edm-ioc-las-ftl-slice-02.cmd
+   Bay 4 Frequency Counter:
       type: shell
       commands:
-        - /cds/group/pcds/epics/ioc/las/vitara/R4.1.1/vitaraScreens/edm-ioc-las-mec-vitara-tt.cmd
+        - /reg/g/pcds/epics-dev/ljansen7/ioc/las_2/ioc-las-agilent5322/build/iocBoot/ioc-las-ftl-ctr-02/edm-ioc-las-ftl-ctr-02.cmd
+   Bay 4 TIC:
+      type: shell
+      commands:
+        - /reg/g/pcds/epics-dev/cpino/ioc/las/ioc-las-sr620/build/iocBoot/ioc-las-lhn-sr620-04/edm-ioc-las-lhn-sr620-04.cmd
+   ATCA DAQMUX: 
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/tjohnson/screens/lln_atca_daqmux.cmd
 
 Fiber Oven:
   config:
@@ -285,7 +306,7 @@ Fiber Oven:
       commands:
         - /cds/group/pcds/epics/ioc/las/dso4000/R1.1.0/build/iocBoot/ioc-las-dso4000-04/pydm-ioc-las-dso4000-04.cmd
 
-UND:
+PCAV:
   config:
     cols: 2
   buttons:

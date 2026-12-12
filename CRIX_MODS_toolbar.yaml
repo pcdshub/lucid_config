@@ -30,6 +30,14 @@ nf-ff-alignment:
       type: shell
       commands:
         - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_inj_dp1.toml
+    COM DP1:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_com_dp1.toml
+    COM DP2:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_com_dp2.toml
     ATM DP1:
       type: shell
       commands:
