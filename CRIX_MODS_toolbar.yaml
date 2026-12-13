@@ -46,7 +46,10 @@ nf-ff-alignment:
       type: shell
       commands:
         - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_atm_dp2.toml
-   
+    ATM DP3:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_crix/launch_nf_ff_alignment.sh lm2k2_atm_dp3.toml
 Tools:
   config:
     cols: 2
