@@ -37,7 +37,19 @@ General:
         - "/cds/group/pcds/epics-dev/screens/pydm/las/mods_3rix/launch_smaract_expert_screen LM3K2:EJX_MP1_LS1_Y"
         - "/cds/group/pcds/epics-dev/screens/pydm/las/mods_3rix/launch_smaract_expert_screen LM3K2:EJX_MP1_LS1_Z"
 
-Tools:
+nf-ff-alignment:
+  config:
+    cols: 2
+  buttons:
+    INJ MP1 TF1:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_3rix/launch_nf_ff_alignment.sh lm3k2_inj_mp1.toml
+    EJX MP1 TF1:
+      type: shell
+      commands:
+        - /cds/group/pcds/epics-dev/screens/pydm/las/mods_3rix/launch_nf_ff_alignment.sh lm3k2_ejx_mp1.toml
+
 Tools:
   config:
     cols: 2
