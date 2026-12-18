@@ -1,0 +1,320 @@
+General:
+  config:
+    cols: 4
+  buttons:
+    LCLS Home:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - /reg/g/pcds/setup/pydm_lclshome.sh
+    Cam Viewer:
+      type: shell
+      commands:
+        - /reg/g/pcds/pyps/config/kfe/camviewer.sh
+    PMPS Diagnostics:
+      type: shell
+      commands:
+        - /cds/group/pcds/setup/pmps-launcher.sh KFE
+    Lightpath:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - lightpath --hutches KFE TMO RIX
+    KFE Elog Site:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - firefox https://pswww.slac.stanford.edu/lgbk/lgbk/kfe/#infosec
+    KFE Grubber:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - bash /reg/g/pcds/pyps/apps/hutch-python/lucid_config/launch_grubber_kfe
+    PMPS Troubleshooting:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - firefox https://confluence.slac.stanford.edu/display/PCDS/FEE+PMPS+Troubleshooting+Information
+    FEE Troubleshooting:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - firefox https://confluence.slac.stanford.edu/display/PCDS/FEE+Operation+and+Troubleshooting
+
+Vacuum:
+  config:
+    cols: 2
+
+  buttons:
+    SXR Beamline Vacuum:
+        type: display
+        filenames:
+          # - /reg/g/pcds/epics-dev/nwbrown/lcls-plc-kfe-vac/ui/sxrVac.ui
+         - /reg/g/pcds/epics-dev/screens/pydm/vacuumscreens/screens/sxrVac.ui
+    TMO FEE Vacuum:
+         type: display
+         filenames:
+          - /reg/g/pcds/epics-dev/screens/pydm/vacuumscreens/screens/TMO/tmoFeeVac.ui
+    RIX FEE Vacuum:
+        type: display
+        filenames:
+        #  - /cds/group/pcds/epics-dev/jjoshi/screens/rixFeeVac.ui
+          - /cds/group/pcds/epics-dev/screens/pydm/rix_screens/vacuum_screens/rixFeeVac.ui
+    TXI Beamline Vacuum:
+        type: display
+        filenames:
+         - /reg/g/pcds/epics-dev/screens/pydm/txi_screens/vacuum_screens/TXI_FEE.ui 
+
+Slits:
+  config:
+    cols: 4
+
+  buttons:
+    SL1K0:
+        type: shell
+        redirectCommandOutput: true
+        commands:
+          - pydm /reg/g/pcds/epics-dev/screens/pydm/kfe/SL1K0-POWER.ui
+    SL2K0:
+        type: shell
+        redirectCommandOutput: true
+        commands:
+          - pydm /reg/g/pcds/epics-dev/screens/pydm/kfe/SL2K0-POWER.ui
+
+AT1K0-GAS:
+  config:
+    cols: 1
+  buttons:
+    AT1K0-GAS Vacuum:
+        type: shell
+        redirectCommandOutput: true
+        commands:
+          - pydm /reg/g/pcds/epics-dev/screens/pydm/kfe/AT1K0-GAS.ui
+    AT1K0-GAS Aperture Array, Y-Stages:
+        type: shell
+        redirectCommandOutput: true
+        commands:
+          - bash /reg/g/pcds/epics-dev/screens/pydm/scripts/launch_AT1K0_Y_aperture
+    #AT1K0-GAS Aperture Array, X-Stages:
+        #type: shell
+        #redirectCommandOutput: true
+        #commands:
+          #- bash /reg/g/pcds/epics-dev/screens/pydm/scripts/launch_AT1K0_X_aperture
+
+
+
+EM1K0-GMD:
+  config:
+    cols: 5
+  buttons:
+    EM1K0-GMD Vacuum:
+        type: shell 
+        commands:
+          - pydm /reg/g/pcds/epics/ioc/kfe/lcls-plc-kfe-gmd-vac/v1.0.0/ui/GMD1bVacScreen.ui
+    GMD Rough Pump:
+        type: shell
+        commands:
+          - /reg/g/pcds/epics-dev/tparas/ioc/kfe/ioc-kfe-drypump/build/iocBoot/ioc-kfe-gmd-drypump/pydm-ioc-kfe-gmd-drypump.cmd
+    EM1K0-GMD Injector:
+        type: shell
+        commands:
+          - pydm /reg/g/pcds/epics/ioc/kfe/lcls-plc-kfe-gmd-vac/v1.0.0/ui/GMD1bInjectScreen.ui
+    EM1K0-GMD-VGP-40:
+        type: shell
+        commands:
+          - pydm /reg/g/pcds/epics/ioc/kfe/lcls-plc-kfe-gmd-vac/v1.0.0/ui/EM1K0-VGP.ui
+    Spinning Rotor Gauge:
+        type: shell
+        commands:
+          - sh /reg/g/pcds/epics-dev/ioc/kfe/lcls-plc-kfe-gmd-vac/ui/launch_GSR_EDM.sh
+    EM1K0-GMD Signals:
+        type: shell
+        commands:
+          # Version 2.0.0 of this screen was not liked by the scientists
+          #- bash /reg/g/pcds/epics/ioc/kfe/gmd/current/gmdScreens/launch_gmd_main_pcds.sh 
+          #- bash /cds/group/pcds/epics-dev/screens/pydm/scripts/launch_gmd_main_pcds.sh
+           - bash /cds/group/pcds/epics/ioc/kfe/gmd/current/gmdScreens/launch_gmd_main_pcds.sh
+    Two Pulse:
+        type: display
+        filenames:
+            - /cds/group/pcds/epics-dev/kaushikm/ioc/kfe/tpcalc/2avg.ui
+    Auto Attenuation:
+        type: shell
+        commands:
+            - /cds/group/pcds/epics-dev/kaushikm/ioc/kfe/fakeGmd/children/build/iocBoot/ioc-tst-gmd-02/edm-ioc-tst-gmd-02.cmd
+
+EM2K0-XGMD:
+  config:
+    cols: 5
+  buttons:
+    EM2K0-XGMD Vacuum:
+        type: shell
+        commands:
+          - pydm /reg/g/pcds/epics-dev/ioc/kfe/lcls-plc-kfe-xgmd-vac/ui/XGMDVacScreen.ui
+    EM2K0-XGMD Injector:
+        type: shell
+        commands:
+          - pydm /reg/g/pcds/epics-dev/ioc/kfe/lcls-plc-kfe-xgmd-vac/ui/XGMDInjectscreen.ui
+    EM2K0-XGMD-VGP-50:
+        type: shell
+        commands:
+          - pydm /reg/g/pcds/epics-dev/ioc/kfe/lcls-plc-kfe-xgmd-vac/ui/EM2K0-VGP.ui
+    Spinning Rotor Gauge:
+        type: shell
+        commands:
+          - sh /reg/g/pcds/epics-dev/ioc/kfe/lcls-plc-kfe-xgmd-vac/ui/launch_GSR_EDM.sh
+
+
+
+
+
+
+
+
+
+
+EM2K0-XGMD Signals:
+
+
+
+
+
+
+
+
+
+
+
+type: shell
+        commands:
+          # Version 2.0.0 of this screen was not liked by the scientists
+          #- bash /reg/g/pcds/epics/ioc/kfe/gmd/current/gmdScreens/launch_xgmd_main_pcds.sh 
+          #- bash /cds/group/pcds/epics-dev/screens/pydm/scripts/launch_xgmd_main_pcds.sh
+           - bash /cds/group/pcds/epics/ioc/kfe/gmd/current/gmdScreens/launch_xgmd_main_pcds.sh
+    Auto Attenuation:
+        type: shell
+        commands:
+            - /cds/group/pcds/epics-dev/kaushikm/ioc/kfe/fakeGmd/children/build/iocBoot/ioc-tst-gmd-01/edm-ioc-tst-gmd-01.cmd
+
+
+
+
+
+
+
+RTDSK0:
+  config:
+    cols: 4
+
+  buttons:
+    RTDSK0:
+        type: display
+        filenames:
+          - /reg/g/pcds/epics-dev/jyin/screens/RTDSK0.ui
+    Solid Drilling Motion:
+        type: shell
+        commands:
+          - /reg/g/pcds/epics-dev/screens/pydm/scripts/RTDSX0_SCRP_motion.cmd
+
+FEE-OPTICS:
+  config:
+    cols: 2
+  buttons:
+    mr1k4_homs:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+          - /reg/g/pcds/epics/ioc/tmo/lcls-plc-tmo-optics/latest/somsScreens/launch_mr1k4_ui.sh
+
+    MR1K1/MR1K4 Chiller:
+      type: shell
+      commands:
+        - /reg/g/pcds/epics/ioc/kfe/thermocon/R3.0.1/build/iocBoot/ioc-mr1k1-thermocon/pydm-ioc-mr1k1-thermocon.cmd
+
+    SP1K1/MR2K3 Chiller:
+      type: shell
+      commands:
+        - /reg/g/pcds/epics/ioc/kfe/thermocon/R3.0.1/build/iocBoot/ioc-sp1k1-thermocon/pydm-ioc-sp1k1-thermocon.cmd
+
+    MR1K3/MR1K2 Chiller:
+      type: shell
+      commands:
+        - /reg/g/pcds/epics/ioc/kfe/thermocon/R3.0.1/build/iocBoot/ioc-mr1k3-thermocon/pydm-ioc-mr1k3-thermocon.cmd
+
+
+Radiation Monitoring:
+  config:
+    cols: 2
+
+  buttons:
+    Radiation Controls:
+        type: shell
+        commands:
+            - /reg/g/pcds/epics/ioc/fee/dosfet/R0.0.11/current/children/build/iocBoot/ioc-fee-dosfet-01/edm-ioc-fee-dosfet-01.cmd
+    Grafana Dash:
+        type: shell
+        commands:
+            - firefox https://pswww.slac.stanford.edu/ctl/grafana/d/-HPzOL8nz/radiation-monitoring?orgId=1&from=now-2d&to=now
+    Radiation Physics LED controls:    
+        type: shell
+        commands:
+            - pydm /cds/home/m/mkestra/LED_screen.ui
+
+Timing:
+  config:
+    cols: 2
+
+  buttons:
+    ctl-kfe-cam-02:
+        type: shell
+        commands:
+          - /cds/group/pcds/epics/ioc/kfe/tprStandalone/R2.0.0/build/iocBoot/ioc-kfe-tpr2/edm-ioc-kfe-tpr2.cmd
+
+    ctl-kfe-cam-03:
+        type: shell
+        commands:
+          - /cds/group/pcds/epics/ioc/kfe/tprStandalone/R2.0.0/build/iocBoot/ioc-kfe-tpr3/edm-ioc-kfe-tpr3.cmd
+
+Tools:
+  config:
+    cols: 2
+  buttons:
+    KFE ICT Controls:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - pydm  --hide-nav-bar --hide-menu-bar --hide-status-bar /reg/g/pcds/epics-dev/screens/pydm/kfe_screens/ict-screens/kfe-ict-screen.ui
+
+    KFE QPC Controls (FEE Alcove):
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - pydm  --hide-nav-bar --hide-menu-bar --hide-status-bar /reg/g/pcds/epics-dev/screens/pydm/kfe_screens/qpc-control-screen/kfe-fee-alcove-qpc.ui
+
+    N2 System:
+      type: shell
+      commands:
+        - /reg/g/pcds/epics-dev/screens/pydm/kfe_screens/n2/launch.sh
+    KFE PDU's:
+      type: shell
+      commands:
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-r07/edm-ioc-kfe-pwr-r07.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-r08/edm-ioc-kfe-pwr-r08.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-r09/edm-ioc-kfe-pwr-r09.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-s12-01/edm-ioc-kfe-pwr-s12-01.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-s12-02/edm-ioc-kfe-pwr-s12-02.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-s22-01/edm-ioc-kfe-pwr-s22-01.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-s22-02/edm-ioc-kfe-pwr-s22-02.cmd
+        - /reg/g/pcds/epics-dev/rnazir/ioc/kfe/ioc-kfe-pdu_snmp/build/iocBoot/ioc-kfe-pwr-s32-01/edm-ioc-kfe-pwr-s32-01.cmd
+
+HV:
+  config:
+    cols: 2
+  buttons:
+    GMD/XGMD MPOD:
+      type: shell
+      redirectCommandOutput: true
+      commands:
+        - /cds/group/pcds/epics/ioc/common/isegPower/R1.3.2/children/build/iocBoot/ioc-kfe-mpod-gmd-xgmd/edm-ioc-kfe-mpod-gmd-xgmd.cmd
+
+
