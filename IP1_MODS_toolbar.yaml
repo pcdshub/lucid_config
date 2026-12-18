@@ -61,22 +61,8 @@ nf-ff-alignment:
     ATM DP1:
       type: shell
       commands:
-      - /cds/group/pcds/epics-dev/screens/pydm/las/mods_ip1/launch_nf_ff_alignment.sh lm1k4_atm_dp1.tomlnf-ff-alignment:
-        config:
-          cols: 2
-        buttons:
-          INJ DP1:
-            type: shell
-            commands:
-             - /cds/group/pcds/epics-dev/screens/pydm/las/mods_ip1/launch_nf_ff_alignment.sh lm1k4_inj_dp1.toml
-          COM DP1:
-            type: shell
-            commands:
-             - /cds/group/pcds/epics-dev/screens/pydm/las/mods_ip1/launch_nf_ff_alignment.sh lm1k4_com_dp1.toml
-          ATM DP1:
-            type: shell
-            commands:
-             - /cds/group/pcds/epics-dev/screens/pydm/las/mods_ip1/launch_nf_ff_alignment.sh lm1k4_atm_dp1.toml
+      - /cds/group/pcds/epics-dev/screens/pydm/las/mods_ip1/launch_nf_ff_alignment.sh lm1k4_atm_dp1.toml
+
 Digitizers:
   config:
     cols: 2
